@@ -1,0 +1,74 @@
+[
+  {
+    "id": "BGM-HBL-01",
+    "origin": "Belagavi",
+    "destination": "Hubballi",
+    "operator": "NWKRTC",
+    "service_type": "Non-Stop Express",
+    "departures": ["06:00", "07:30", "09:00", "11:00", "14:00", "17:00", "20:00"],
+    "duration_min": 105,
+    "fare_inr": 135,
+    "stops": ["Belagavi CBT", "Kittur", "Dharwad", "Hubballi CBT"],
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "BGM-DWD-01",
+    "origin": "Belagavi",
+    "destination": "Dharwad",
+    "operator": "NWKRTC",
+    "service_type": "Express",
+    "departures": ["06:30", "08:15", "10:30", "13:30", "16:30", "18:45"],
+    "duration_min": 80,
+    "fare_inr": 105,
+    "stops": ["Belagavi CBT", "Hirebagewadi", "Kittur", "Dharwad CBT"],
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "BGM-GKK-01",
+    "origin": "Belagavi",
+    "destination": "Gokak",
+    "operator": "NWKRTC",
+    "service_type": "Ordinary",
+    "departures": ["06:15", "07:45", "09:30", "12:00", "15:00", "18:00"],
+    "duration_min": 95,
+    "fare_inr": 75,
+    "stops": ["Belagavi CBT", "Sulebhavi", "Nesargi", "Gokak"],
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "BGM-KLP-01",
+    "origin": "Belagavi",
+    "destination": "Kolhapur",
+    "operator": "NWKRTC / MSRTC",
+    "service_type": "Express",
+    "departures": ["07:00", "09:30", "12:30", "15:30", "18:30"],
+    "duration_min": 135,
+    "fare_inr": 160,
+    "stops": ["Belagavi CBT", "Sankeshwar", "Nipani", "Kagal", "Kolhapur"],
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "BGM-PNJ-01",
+    "origin": "Belagavi",
+    "destination": "Panaji",
+    "operator": "NWKRTC / Kadamba",
+    "service_type": "Express",
+    "departures": ["06:45", "09:15", "13:00", "16:15"],
+    "duration_min": 195,
+    "fare_inr": 210,
+    "stops": ["Belagavi CBT", "Khanapur", "Chorla", "Sanquelim", "Panaji"],
+    "verified_on": "2026-12-01"
+  },
+  {
+    "id": "BGM-BLR-01",
+    "origin": "Belagavi",
+    "destination": "Bengaluru",
+    "operator": "NWKRTC",
+    "service_type": "Rajahamsa",
+    "departures": ["21:00", "22:30"],
+    "duration_min": 480,
+    "fare_inr": 720,
+    "stops": ["Belagavi CBT", "Hubballi", "Davanagere", "Bengaluru Majestic"],
+    "verified_on": "2026-12-01"
+  }
+]
