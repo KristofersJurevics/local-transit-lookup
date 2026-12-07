@@ -27,9 +27,12 @@ pip install -e ".[dev]"
 
 ```bash
 transit-lookup search --from Belgaum --to Hubli --after 09:00
+transit-lookup search --from Belgaum --to Hubli --via Kittur --after 09:00
 transit-lookup validate
 transit-lookup build-web --out dist-site
 ```
+
+`--via` keeps routes that list the requested stop. It uses the same case-insensitive city aliases as the endpoints and matches complete stop names, so `Kittur` does not match `Kittur Cross`. The offline page has the same optional Via field; leaving it blank keeps all otherwise matching routes.
 
 Sample output:
 

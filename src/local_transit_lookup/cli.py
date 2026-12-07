@@ -17,6 +17,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_search = sub.add_parser("search", help="Search departures by origin, destination, and time.")
     p_search.add_argument("--from", dest="origin", required=True)
     p_search.add_argument("--to", dest="destination", required=True)
+    p_search.add_argument("--via", help="Only routes listing this stop (city aliases supported).")
     p_search.add_argument("--after", help="Show departures at or after HH:MM (24-hour).")
 
     sub.add_parser("validate", help="Validate community JSON/CSV timetable files.")
@@ -50,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         routes = load_routes(data_dir)
-        matches = search_departures(routes, args.origin, args.destination, after_time=args.after)
+        matches = search_departures(routes, args.origin, args.destination, after_time=args.after, via=args.via)
     except (FileNotFoundError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2

@@ -37,6 +37,7 @@ def build_static_site(data_dir: Path, out_dir: Path) -> Path:
     <div class="row">
       <input id="from" placeholder="From (e.g. Belagavi)" value="Belagavi" />
       <input id="to" placeholder="To (e.g. Hubballi)" value="Hubballi" />
+      <input id="via" placeholder="Via (optional, e.g. Kittur)" />
       <input id="after" type="time" value="07:00" />
       <button onclick="find()">Search</button>
     </div>
@@ -61,10 +62,12 @@ function addMin(hhmm, mins) {{
 function find() {{
   const o = norm(document.getElementById("from").value);
   const d = norm(document.getElementById("to").value);
+  const via = norm(document.getElementById("via").value);
   const after = document.getElementById("after").value || "00:00";
   const rows = [];
   for (const r of ROUTES) {{
     if (norm(r.origin) !== o || norm(r.destination) !== d) continue;
+    if (via && !r.stops.some(stop => norm(stop) === via)) continue;
     for (const dep of r.departures) {{
       if (dep >= after) rows.push({{ dep, arr: addMin(dep, r.duration_min), op: r.operator, svc: r.service_type, fare: r.fare_inr }});
     }}

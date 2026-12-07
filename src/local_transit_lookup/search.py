@@ -54,10 +54,12 @@ def search_departures(
     origin: str,
     destination: str,
     after_time: str | None = None,
+    via: str | None = None,
 ) -> list[DepartureMatch]:
     """Find matching departures sorted chronologically."""
     want_from = normalize_city(origin)
     want_to = normalize_city(destination)
+    want_via = normalize_city(via) if via else ""
     if not want_from or not want_to:
         raise ValueError("Both origin and destination are required.")
 
@@ -70,6 +72,8 @@ def search_departures(
     matches: list[DepartureMatch] = []
     for r in routes:
         if normalize_city(r.origin) != want_from or normalize_city(r.destination) != want_to:
+            continue
+        if want_via and not any(normalize_city(stop) == want_via for stop in r.stops):
             continue
         for dep in r.departures:
             if cutoff_min is not None and _to_minutes(dep) < cutoff_min:
