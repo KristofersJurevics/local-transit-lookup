@@ -7,6 +7,7 @@ Community-maintained bus timetable lookup for Belagavi and nearby cities — zer
 - Loads community-maintained `.json` and `.csv` timetable files from `data/` (no scraping).
 - City alias support (`Belgaum` → `Belagavi`, `Hubli` → `Hubballi`, `Goa` → `Panaji`, `Bangalore` → `Bengaluru`).
 - Filter departures by `--after HH:MM` with automatic arrival calculation (including `+1d` overnight routes).
+- Per-route operating days via `days_of_week` (`daily`, `weekdays`, `weekends`).
 - Built-in timetable validator (`transit-lookup validate`) for PR checks.
 - Generates an offline static HTML search page (`transit-lookup build-web`).
 
@@ -56,11 +57,14 @@ Contributors can add routes either in a `.json` file (`data/belagavi_routes.json
   "duration_min": 110,
   "fare_inr": 85,
   "stops": ["Belagavi CBT", "Nesargi", "Saundatti"],
-  "verified_on": "2026-12-06"
+  "verified_on": "2026-12-06",
+  "days_of_week": "daily"
 }
 ```
 
-**CSV columns:** `id,origin,destination,operator,service_type,departures,duration_min,fare_inr,stops,verified_on` (use `;` between multiple departure times or stops).
+`days_of_week` accepts `daily` (default), `weekdays`, or `weekends`.
+
+**CSV columns:** `id,origin,destination,operator,service_type,departures,duration_min,fare_inr,stops,verified_on,days_of_week` (use `;` between multiple departure times or stops).
 
 ## Running tests
 
@@ -76,7 +80,6 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and 
 
 1. Add verified local routes (e.g., Belagavi ↔ Bagalkot, Belagavi ↔ Karwar, Belagavi ↔ Vijayapura) to `data/belagavi_routes.json`.
 2. Add intermediate stop search (`--via Kittur`) in `search.py` and the static web page.
-3. Add a `days_of_week` filter (`daily`, `weekdays`, `weekends`) to the route schema and validator.
 
 ## Roadmap
 

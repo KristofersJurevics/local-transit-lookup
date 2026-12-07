@@ -8,6 +8,8 @@ import re
 
 _TIME_RE = re.compile(r"^([01]\d|2[0-3]):([0-5]\d)$")
 
+DAYS_OF_WEEK = ("daily", "weekdays", "weekends")
+
 
 @dataclass
 class Route:
@@ -21,6 +23,7 @@ class Route:
     fare_inr: float = 0.0
     stops: list[str] = field(default_factory=list)
     verified_on: str = ""
+    days_of_week: str = "daily"
 
 
 def is_valid_hhmm(value: str) -> bool:
@@ -39,6 +42,7 @@ def _route_from_dict(raw: dict) -> Route:
         fare_inr=float(raw.get("fare_inr") or 0),
         stops=[str(s).strip() for s in raw.get("stops", []) if str(s).strip()],
         verified_on=str(raw.get("verified_on", "")).strip(),
+        days_of_week=str(raw.get("days_of_week") or "daily").strip().lower(),
     )
 
 
@@ -71,6 +75,7 @@ def load_routes(data_dir: Path) -> list[Route]:
                         fare_inr=float(row.get("fare_inr") or 0),
                         stops=stops,
                         verified_on=(row.get("verified_on") or "").strip(),
+                        days_of_week=(row.get("days_of_week") or "daily").strip().lower(),
                     )
                 )
     return routes
@@ -105,5 +110,10 @@ def validate_data_dir(data_dir: Path) -> list[str]:
         for dep in r.departures:
             if not is_valid_hhmm(dep):
                 errors.append(f"{label}: invalid departure time '{dep}' (expected HH:MM 24h).")
+        if r.days_of_week not in DAYS_OF_WEEK:
+            errors.append(
+                f"{label}: invalid days_of_week '{r.days_of_week}' "
+                f"(expected one of: {', '.join(DAYS_OF_WEEK)})."
+            )
 
     return errors
