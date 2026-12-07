@@ -42,6 +42,39 @@ def test_validator_catches_invalid_times_and_missing_fields(tmp_path: Path):
     assert any("invalid departure time" in e for e in errors)
 
 
+def test_days_of_week_defaults_to_daily():
+    routes = load_routes(DATA_DIR)
+    assert all(r.days_of_week == "daily" for r in routes)
+
+
+def test_days_of_week_loads_from_json_and_csv(tmp_path: Path):
+    (tmp_path / "routes.json").write_text(
+        '[{"id": "J-1", "origin": "Belagavi", "destination": "Gokak", "operator": "NWKRTC",'
+        ' "service_type": "Ordinary", "departures": ["08:00"], "duration_min": 90,'
+        ' "days_of_week": "Weekdays"}]',
+        encoding="utf-8",
+    )
+    (tmp_path / "routes.csv").write_text(
+        "id,origin,destination,operator,service_type,departures,duration_min,days_of_week\n"
+        "C-1,Belagavi,Hubballi,NWKRTC,Express,09:00,100,weekends\n",
+        encoding="utf-8",
+    )
+
+    routes = {r.id: r for r in load_routes(tmp_path)}
+    assert routes["J-1"].days_of_week == "weekdays"
+    assert routes["C-1"].days_of_week == "weekends"
+
+
+def test_validator_rejects_unknown_days_of_week(tmp_path: Path):
+    (tmp_path / "bad.json").write_text(
+        '[{"id": "BAD-2", "origin": "Belagavi", "destination": "Gokak", "operator": "NWKRTC",'
+        ' "departures": ["08:00"], "duration_min": 90, "days_of_week": "mondays"}]',
+        encoding="utf-8",
+    )
+    errors = validate_data_dir(tmp_path)
+    assert any("days_of_week" in e for e in errors)
+
+
 def test_build_web_and_cli_commands(tmp_path: Path, capsys):
     assert main(["--data-dir", str(DATA_DIR), "validate"]) == 0
     assert "OK:" in capsys.readouterr().out
